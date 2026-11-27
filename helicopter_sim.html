@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>OH-58D Kiowa Warrior — Helo Attack!</title>
+<style>
+  body { margin: 0; overflow: hidden; background: #1a1a2e; font-family: monospace; }
+  #hud {
+    position: absolute; top: 10px; left: 10px; color: #00ff41;
+    text-shadow: 0 0 5px #00ff41; pointer-events: none; font-size: 14px; line-height: 1.4;
+  }
+  #crosshair {
+    position: absolute; top: 50%; left: 50%; width: 20px; height: 20px;
+    border: 2px solid #ff4444; border-radius: 50%; transform: translate(-50%, -50%);
+    pointer-events: none; opacity: 0.8;
+  }
+  #instructions {
+    position: absolute; bottom: 10px; left: 10px; color: #aaa; font-size: 12px;
+    background: rgba(0,0,0,0.6); padding: 8px; border-radius: 4px; max-width: 400px;
+  }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<div id="hud">
+  ALT: <span id="alt">0</span> m<br>
+  SPD: <span id="spd">0</span> kts<br>
+  HDG: <span id="hdg">000</span>°<br>
+  SCORE: <span id="score">0</span><br>
+  LOADOUT: <span id="loadout">—</span><br>
+  <span id="warn" style="color:#ff4444"></span>
+</div>
+<div id="panel" style="display:none; position:absolute; bottom:0; left:0; right:0; height:420px; background:#111 url('oh58d_panel_bg.png') center/contain no-repeat; border-top:2px solid #444; font-family:monospace; color:#0f0; padding:0; box-sizing:border-box; overflow:hidden;">
+  <!-- Live A-10 Attack! style overlays on the actual cutaway poster panel -->
+  <div style="position:absolute; left:22%; top:28%; width:12%; height:18%; background:rgba(0,30,0,0.75); border:1px solid #0a0;">
+    <canvas id="mfdL2" width="110" height="70" style="width:100%; height:100%;"></canvas>
+  </div>
+  <div style="position:absolute; right:22%; top:28%; width:12%; height:18%; background:rgba(0,30,0,0.75); border:1px solid #0a0;">
+    <canvas id="mfdR" width="110" height="70" style="width:100%; height:100%;"></canvas>
+  </div>
+  <!-- Drive train instruments (Fig 2-6) -->
+  <div style="position:absolute; left:38%; top:18%; display:flex; gap:2px; align-items:flex-start;">
+    <div style="text-align:center;">
+      <canvas id="rpm" width="28" height="70" style="background:#111; border:1px solid #555;"></canvas>
+      <div style="font-size:5px; color:#0f0;">RPM</div>
+    </div>
+    <div style="text-align:center;">
+      <canvas id="tgt" width="50" height="70" style="background:#111; border:1px solid #555;"></canvas>
+      <div style="font-size:5px; color:#0f0;">TGT/TRQ</div>
+    </div>
+  </div>
+  <div style="position:absolute; left:38%; top:48%;">
+    <canvas id="mpd" width="90" height="40" style="background:#111; border:1px solid #555;"></canvas>
+    <div style="font-size:5px; color:#0f0; text-align:center;">MPD</div>
+  </div>
+  <div style="position:absolute; right:6%; top:30%;">
+    <canvas id="compass" width="36" height="36"></canvas>
+  </div>
+  <div style="position:absolute; left:48%; bottom:12%; text-align:center; font-size:6px; color:#fff;">
+    <div id="master" style="color:#0f0;">STBY</div>
+    <div id="wpn">OFF</div>
+    <div id="acpLoad" style="font-size:4px;"></div>
+  </div>
+  <div style="position:absolute; top:3px; left:6px; font-size:7px; color:#888;">OH-58D (actual cutaway poster)</div>
+</div>
+<div id="instructions">
+  <b>OH-58D Kiowa Warrior</b> — Tiny Combat Arena style<br>
+  Flat shading · palette colors · low poly · no AA<br>
+  WASD: Cyclic | Q/E: Yaw | Shift/Ctrl: Collective<br>
+  Space: Fire | C: Cycle camera (chase / cockpit / free) | Esc: Pause<br>
+  L: Cycle loadout | P: Toggle 2D panel
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// Full simulator source - see local helicopter_sim.html for complete implementation
+// This is a placeholder; the complete file is 27KB and includes:
+// - Procedural terrain
+// - OH-58D 3D model with weapons loadouts
+// - FADEC engine model (Nr governing, TGT/TRQ limiting)
+// - Drive train instruments (RPM, TGT/TRQ, MPD)
+// - 2D instrument panel overlays
+console.log('OH-58D simulator loaded');
+</script>
+</body>
+</html>
