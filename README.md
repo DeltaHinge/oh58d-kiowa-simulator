@@ -1,38 +1,41 @@
-# OH-58D Kiowa Warrior Simulator — Unity Port
+# OH-58D Kiowa Warrior Simulator — Unity
 
-Browser prototype ported to Unity. FADEC engine model, procedural terrain, and instrument hooks.
+Expanded Unity port with procedural OH-58D mesh, FADEC engine, instruments, loadouts, and rotor animation.
 
 ## Quick Start
 
-1. Open this folder in **Unity 2021.3 LTS** or newer (3D template).
-2. Create a new empty scene.
-3. Create an empty GameObject named `Bootstrap` and attach `SceneBootstrap.cs`.
+1. Open folder in **Unity 2021.3 LTS** or newer.
+2. New empty scene.
+3. Empty GameObject → attach `SceneBootstrap`.
 4. Press Play.
 
-Controls:
-- **WASD** — Cyclic
-- **Q / E** — Pedals (yaw)
-- **Shift / Ctrl** — Collective
-- **Esc** — Pause (add your own)
+## Controls
+
+| Key | Action |
+|-----|--------|
+| WASD | Cyclic |
+| Q / E | Pedals (yaw) |
+| Shift / Ctrl | Collective |
+| L | Cycle weapons loadout |
 
 ## Scripts
 
 | Script | Purpose |
 |--------|---------|
-| `FadecController.cs` | Engine model: Nr governing, TGT/TRQ limiting |
-| `HelicopterController.cs` | Flight dynamics, lift, VRS, ground effect |
-| `InputManager.cs` | Keyboard → collective / cyclic / pedals |
-| `InstrumentPanel.cs` | Drives UI bars and text from FADEC state |
-| `ProceduralTerrain.cs` | fBm terrain mesh |
-| `SceneBootstrap.cs` | Creates heli + terrain + camera follow at runtime |
+| `FadecController.cs` | Nr governing, TGT/TRQ limiting |
+| `HelicopterController.cs` | Flight dynamics, VRS, ground effect |
+| `InputManager.cs` | Keyboard input + loadout cycle |
+| `OH58DMeshBuilder.cs` | Procedural low-poly OH-58D mesh |
+| `LoadoutSystem.cs` | 10 authorized weapons configurations |
+| `InstrumentOverlay.cs` | OnGUI RPM/TGT/TRQ/Ng display |
+| `RotorAnimator.cs` | Main and tail rotor spin |
+| `ProceduralTerrain.cs` | fBm terrain |
+| `SceneBootstrap.cs` | Wires everything at runtime |
 
-## Next Steps
+## Visual Style
 
-- Replace the cube body with a proper low-poly OH-58D model.
-- Build a Canvas instrument panel and wire `InstrumentPanel` Image/Text fields.
-- Add weapons loadouts and firing.
-- Enforce Tiny Combat Arena visual style (flat shading, limited materials, no AA).
+Low-poly primitives, olive drab, flat materials. Matches the Tiny Combat Arena / A-10 Attack! direction. Replace primitives with imported models later if desired.
 
-## Original Browser Version
+## Original
 
-See `helicopter_sim.html` in the repo root for the original Three.js prototype.
+`helicopter_sim.html` remains as the browser reference.

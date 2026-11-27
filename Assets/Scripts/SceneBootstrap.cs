@@ -1,67 +1,76 @@
 using UnityEngine;
 
 /// <summary>
-/// Creates the basic scene objects at runtime if none exist.
-/// Drop this on an empty GameObject in a new scene, or call from a bootstrap.
+/// Creates the full scene at runtime: OH-58D with mesh, FADEC, loadouts,
+/// instrument overlay, rotor animator, terrain, and chase camera.
 /// </summary>
 public class SceneBootstrap : MonoBehaviour
 {
     void Start()
     {
         // Helicopter
-        if (FindObjectOfType<HelicopterController>() == null)
-        {
-            var heli = new GameObject("OH-58D");
-            heli.transform.position = new Vector3(0, 5, 0);
-            heli.AddComponent<FadecController>();
-            heli.AddComponent<HelicopterController>();
-            heli.AddComponent<InputManager>();
+        var heli = new GameObject("OH-58D");
+        heli.transform.position = new Vector3(0, 8, 0);
 
-            // Simple visual
-            var body = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            body.transform.SetParent(heli.transform);
-            body.transform.localScale = new Vector3(1.5f, 1f, 3f);
-            body.transform.localPosition = new Vector3(0, 0, 0.3f);
-            var mat = new Material(Shader.Find("Standard"));
-            mat.color = new Color(0.29f, 0.35f, 0.16f);
-            body.GetComponent<Renderer>().material = mat;
+        var fadec = heli.AddComponent<FadecController>();
+        var controller = heli.AddComponent<HelicopterController>();
+        controller.fadec = fadec;
 
-            // Rotor
-            var rotor = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            rotor.transform.SetParent(heli.transform);
-            rotor.transform.localScale = new Vector3(0.1f, 0.02f, 0.1f);
-            rotor.transform.localPosition = new Vector3(0, 0.6f, 0);
-            Destroy(rotor.GetComponent<Collider>());
-        }
+        var input = heli.AddComponent<InputManager>();
+        input.heli = controller;
+        input.fadec = fadec;
+        input.loadout = loadout;
+
+        var loadout = heli.AddComponent<LoadoutSystem>();
+        var overlay = heli.AddComponent<InstrumentOverlay>();
+        overlay.fadec = fadec;
+        overlay.loadout = loadout;
+
+        var mesh = heli.AddComponent<OH58DMeshBuilder>();
+        mesh.Build();
+
+        var rotorAnim = heli.AddComponent<RotorAnimator>();
+        rotorAnim.fadec = fadec;
+        rotorAnim.mainRotor = mesh.rotor;
+        rotorAnim.tailRotor = mesh.tailRotor;
 
         // Terrain
-        if (FindObjectOfType<ProceduralTerrain>() == null)
-        {
-            var terrain = new GameObject("Terrain");
-            terrain.AddComponent<ProceduralTerrain>();
-        }
+        var terrain = new GameObject("Terrain");
+        terrain.AddComponent<ProceduralTerrain>();
 
-        // Camera follow
+        // Camera
         var cam = Camera.main;
-        if (cam != null && cam.GetComponent<CameraFollow>() == null)
-            cam.gameObject.AddComponent<CameraFollow>();
+        if (cam == null)
+        {
+            var camObj = new GameObject("Main Camera");
+            cam = camObj.AddComponent<Camera>();
+            camObj.tag = "MainCamera";
+        }
+        var follow = cam.gameObject.AddComponent<CameraFollow>();
+        follow.target = heli.transform;
+
+        // Light
+        if (FindObjectOfType<Light>() == null)
+        {
+            var light = new GameObject("Sun");
+            var l = light.AddComponent<Light>();
+            l.type = LightType.Directional;
+            light.transform.rotation = Quaternion.Euler(50, -30, 0);
+        }
     }
 }
 
 public class CameraFollow : MonoBehaviour
 {
     public Transform target;
-    public Vector3 offset = new Vector3(0, 4, -12);
+    public Vector3 offset = new Vector3(0, 5, -14);
+    public float smooth = 5f;
 
     void LateUpdate()
     {
-        if (target == null)
-        {
-            var h = FindObjectOfType<HelicopterController>();
-            if (h) target = h.transform;
-            return;
-        }
-        transform.position = target.position + target.rotation * offset;
-        transform.LookAt(target.position + Vector3.up * 1f);
+        if (target == null) return;
+        Vector3 desired = target.position + target.rotation * offset;
+        transform.position = Vector3.Lerp(transform.position, desired, Time.deltaTime * smooth);
+        transform.LookAt(target.position + Vector3.up);
     }
 }

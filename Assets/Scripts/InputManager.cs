@@ -1,12 +1,13 @@
 using UnityEngine;
 
 /// <summary>
-/// Input handler. Maps keyboard to cyclic, collective, and pedals.
+/// Input handler. Maps keyboard to cyclic, collective, pedals, and loadout cycle.
 /// </summary>
 public class InputManager : MonoBehaviour
 {
     public HelicopterController heli;
     public FadecController fadec;
+    public LoadoutSystem loadout;
 
     public float collectiveSpeed = 0.35f;
 
@@ -29,5 +30,9 @@ public class InputManager : MonoBehaviour
 
         heli.ApplyInputs(cyclicPitch, cyclicRoll, pedal, dt);
         fadec.UpdateEngine(dt);
+
+        // Loadout cycle
+        if (Input.GetKeyDown(KeyCode.L) && loadout != null)
+            loadout.Cycle();
     }
 }
