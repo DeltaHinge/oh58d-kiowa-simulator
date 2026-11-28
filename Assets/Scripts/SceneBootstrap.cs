@@ -16,12 +16,12 @@ public class SceneBootstrap : MonoBehaviour
         var controller = heli.AddComponent<HelicopterController>();
         controller.fadec = fadec;
 
+        var loadout = heli.AddComponent<LoadoutSystem>();
+
         var input = heli.AddComponent<InputManager>();
         input.heli = controller;
         input.fadec = fadec;
         input.loadout = loadout;
-
-        var loadout = heli.AddComponent<LoadoutSystem>();
         var overlay = heli.AddComponent<InstrumentOverlay>();
         overlay.fadec = fadec;
         overlay.loadout = loadout;
