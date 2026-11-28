@@ -50,7 +50,7 @@ public class SceneBootstrap : MonoBehaviour
         follow.target = heli.transform;
 
         // Light
-        if (FindObjectOfType<Light>() == null)
+        if (Object.FindFirstObjectByType<Light>() == null)
         {
             var light = new GameObject("Sun");
             var l = light.AddComponent<Light>();
