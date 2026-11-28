@@ -1,0 +1,38 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+  <ui:VisualElement name="root" class="panel-root">
+    <ui:Label text="OH-58D" class="title" />
+
+    <ui:VisualElement class="row">
+      <ui:VisualElement class="gauge">
+        <ui:Label text="NR" class="gauge-label" />
+        <ui:VisualElement name="nr-bar" class="bar">
+          <ui:VisualElement name="nr-fill" class="bar-fill" />
+        </ui:VisualElement>
+        <ui:Label name="nr-value" text="100" class="gauge-value" />
+      </ui:VisualElement>
+
+      <ui:VisualElement class="gauge">
+        <ui:Label text="TGT" class="gauge-label" />
+        <ui:VisualElement name="tgt-bar" class="bar">
+          <ui:VisualElement name="tgt-fill" class="bar-fill" />
+        </ui:VisualElement>
+        <ui:Label name="tgt-value" text="400" class="gauge-value" />
+      </ui:VisualElement>
+
+      <ui:VisualElement class="gauge">
+        <ui:Label text="TRQ" class="gauge-label" />
+        <ui:VisualElement name="trq-bar" class="bar">
+          <ui:VisualElement name="trq-fill" class="bar-fill" />
+        </ui:VisualElement>
+        <ui:Label name="trq-value" text="0" class="gauge-value" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+
+    <ui:VisualElement class="row">
+      <ui:Label name="ng-label" text="NG 65%" class="info" />
+      <ui:Label name="loadout-label" text="LOAD Clean" class="info" />
+    </ui:VisualElement>
+
+    <ui:Label name="warning" text="" class="warning" />
+  </ui:VisualElement>
+</ui:UXML>
